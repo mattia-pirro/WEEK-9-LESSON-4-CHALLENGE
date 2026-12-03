@@ -1,6 +1,10 @@
 import { ListGroup, Badge, Button } from "react-bootstrap";
 
-const MyComment = ({ comment }) => {
+const MyComment = ({ comment, onDelete }) => {
+  const handleDelete = () => {
+    onDelete?.(comment._id);
+  };
+
   return (
     <ListGroup.Item className="d-flex justify-content-between align-items-center">
       <div>
@@ -13,7 +17,11 @@ const MyComment = ({ comment }) => {
         </div>
       </div>
       <div>
-        <Button className="btn-light btn-sm btn-outline-danger" type="button">
+        <Button
+          className="btn-light btn-sm btn-outline-danger"
+          type="button"
+          onClick={handleDelete}
+        >
           Elimina
         </Button>
       </div>

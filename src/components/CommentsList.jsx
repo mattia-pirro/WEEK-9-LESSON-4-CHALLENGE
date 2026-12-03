@@ -47,6 +47,25 @@ class MyCommentsList extends Component {
     }
   };
 
+  deleteComment = async (id) => {
+    try {
+      const response = await fetch(COMMENTS_URL + id, {
+        method: "DELETE",
+        headers: authHeaders(),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      this.setState((statoPrecedente) => ({
+        comments: statoPrecedente.comments.filter(
+          (commento) => commento._id !== id,
+        ),
+      }));
+    } catch (err) {
+      this.setState({ error: `Eliminazione non riuscita (${err.message})` });
+    }
+  };
+
   render() {
     const { comments, loading, error } = this.state;
 
@@ -65,7 +84,11 @@ class MyCommentsList extends Component {
     return (
       <ListGroup className="w-100 mb-2 mx-0">
         {comments.map((comment) => (
-          <MyComment key={comment._id} comment={comment} />
+          <MyComment
+            key={comment._id}
+            comment={comment}
+            onDelete={this.deleteComment}
+          />
         ))}
       </ListGroup>
     );
