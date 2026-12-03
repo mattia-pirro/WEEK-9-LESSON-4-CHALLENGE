@@ -1,4 +1,5 @@
 import { Row, Form, Modal, Button } from "react-bootstrap";
+import MyCommentsList from "./CommentsList";
 
 const MyModal = ({ show, onHide, card }) => {
   return (
@@ -15,13 +16,14 @@ const MyModal = ({ show, onHide, card }) => {
                 <Form.Control
                   type="text"
                   placeholder="Scrivi la tua recensione..."
+                  required
                 />
               </Form.Group>
             </Row>
             <Row className="mb-3">
               <Form.Group controlId="rating">
                 <Form.Label className="text-dark">Valutazione</Form.Label>
-                <Form.Select>
+                <Form.Select required>
                   <option value="1">1</option>
                   <option value="2">2</option>
                   <option value="3">3</option>
@@ -42,8 +44,9 @@ const MyModal = ({ show, onHide, card }) => {
             </Row>
           </Form>
         </Modal.Body>
-        <Modal.Footer className="d-flex justify-content-start">
-          <p className=" text-dark m-0 fw-bold">Recensioni</p>
+        <Modal.Footer className="d-flex flex-column align-items-start px-3">
+          <p className=" text-dark m-0 mb-1 fw-bold">Recensioni</p>
+          <MyCommentsList asin={card.asin} />
         </Modal.Footer>
       </Modal>
     </>
